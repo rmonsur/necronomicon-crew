@@ -1,0 +1,40 @@
+{
+  "name": "necronomicon-crew",
+  "version": "0.1.0",
+  "displayName": "Necronomicon Referee",
+  "description": "Referee for parallel Kiro Crew workers: bound contracts, quarantined clauses, locked-scar breaches and cross-worker AST collisions. Deterministic, no LLM calls.",
+  "author": "rmonsur",
+  "license": "MIT",
+  "tags": ["legacy", "drift", "swarm", "referee", "ast"],
+  "agents": ["agents/referee.json"],
+  "skills": ["skills/haunt"],
+  "backend": {
+    "entryPoint": "backend/server.mjs",
+    "port": "auto",
+    "healthCheck": "/health",
+    "routes": "/api/apps/necronomicon-crew",
+    "type": "node"
+  },
+  "ui": {
+    "entry": "ui/dist/index.mjs",
+    "pages": [
+      {
+        "route": "/apps/necronomicon-crew",
+        "label": "Referee",
+        "icon": "Scale"
+      }
+    ]
+  },
+  "permissions": {
+    "api": [],
+    "events": [],
+    "network": false
+  },
+  "setup": {
+    "onInstall": "cd ui && npm install && npm run build",
+    "onUpdate": "cd ui && npm install && npm run build"
+  },
+  "platform": {
+    "os": ["macos", "linux"]
+  }
+}

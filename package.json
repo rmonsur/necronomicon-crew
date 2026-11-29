@@ -1,0 +1,12 @@
+{
+  "name": "necronomicon-crew",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Kiro Crew app: referee for parallel workers editing guarded legacy rewrites.",
+  "license": "MIT",
+  "type": "module",
+  "scripts": {
+    "test": "node --test test/referee.test.mjs",
+    "build:ui": "cd ui && npm install && npm run build"
+  }
+}

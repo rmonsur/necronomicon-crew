@@ -1,0 +1,5 @@
+node_modules/
+ui/dist/
+ui/node_modules/
+.DS_Store
+# NOTE: /.kiro/ is intentionally NOT ignored (hackathon requirement).
