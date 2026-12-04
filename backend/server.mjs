@@ -1,8 +1,9 @@
 // Referee backend. The Crew gateway launches it as a subprocess and proxies
 // /apps/necronomicon-crew/api/* to it. Configuration comes from the environment:
 //   NECRONOMICON_HOME  built checkout of github.com/rmonsur/necronomicon (default ../necronomicon)
-//   NECRONOMICON_ROOT  project whose state is refereed (default: NECRONOMICON_HOME)
+//   NECRONOMICON_ROOT  project whose state is refereed (default: first line of data/root, else NECRONOMICON_HOME)
 //   PORT               listen port (the gateway assigns it when "port" is "auto")
+import { readFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -10,7 +11,16 @@ import { readState } from "./state.mjs";
 
 const here = dirname(fileURLToPath(import.meta.url));
 const necroHome = resolve(process.env.NECRONOMICON_HOME ?? resolve(here, "../../necronomicon"));
-const rootFor = () => resolve(process.env.NECRONOMICON_ROOT ?? necroHome);
+// Project to referee: NECRONOMICON_ROOT, else the path in <app>/data/root (survives app updates), else necroHome.
+const rootFile = resolve(here, "../data/root");
+function rootFor() {
+  if (process.env.NECRONOMICON_ROOT) return resolve(process.env.NECRONOMICON_ROOT);
+  try {
+    const fromFile = readFileSync(rootFile, "utf8").trim();
+    if (fromFile) return resolve(fromFile);
+  } catch {}
+  return necroHome;
+}
 const port = Number(process.env.PORT ?? process.env.APP_PORT ?? 0);
 
 function send(res, status, body) {

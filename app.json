@@ -1,6 +1,6 @@
 {
   "name": "necronomicon-crew",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "displayName": "Necronomicon Referee",
   "description": "Referee for parallel Kiro Crew workers: bound contracts, quarantined clauses, locked-scar breaches and cross-worker AST collisions. Deterministic, no LLM calls.",
   "author": "rmonsur",
@@ -16,7 +16,7 @@
     "type": "node"
   },
   "ui": {
-    "entry": "ui/dist/index.mjs",
+    "entry": "dist/index.mjs",
     "pages": [
       {
         "route": "/apps/necronomicon-crew",

@@ -26,7 +26,11 @@ NECRONOMICON_HOME=../necronomicon npm test        # real git worktrees, real col
 kirocrew app install "$(pwd)" && kirocrew app enable necronomicon-crew
 ```
 
-Environment for the backend: `NECRONOMICON_HOME` (built checkout, default `../necronomicon`), `NECRONOMICON_ROOT` (project to referee, default the checkout), `PORT` (assigned by the gateway).
+Environment for the backend: `NECRONOMICON_HOME` (built checkout, default `../necronomicon`), `NECRONOMICON_ROOT` (project to referee), `PORT` (assigned by the gateway).
+
+The gateway does not pass environment variables to Node backends. To referee a project, write its path to `data/root` inside the installed app (`~/.kiro/crew/apps/necronomicon-crew/data/root`). The backend rereads it on every request and `data/` survives `kirocrew app update`. Without it the backend referees the necronomicon checkout.
+
+The installed copy expects the checkout at `~/.kiro/crew/apps/necronomicon` (a symlink to your built necronomicon clone), because `../necronomicon` resolves from there.
 
 ## Verification status
 
@@ -36,7 +40,7 @@ Environment for the backend: `NECRONOMICON_HOME` (built checkout, default `../ne
 | Identical edits do not collide | `npm test` |
 | Backend serves `/health` and `/state`, read-only | `npm test` |
 | UI bundle type-checks and builds | `cd ui && npm run typecheck && npm run build` |
-| Installs and renders inside a running Kiro Crew | **Not verified.** Crew was not installed in the build environment. The manifest follows the published App Kit docs; the Crew SDK types in `ui/src/kirocrew-app-sdk.d.ts` are a hand-written subset (replace them with the host's `/vendor/kirocrew-app-sdk.d.ts`). The backend port variable (`PORT`) is an assumption to confirm. |
+| Installs and renders inside a running Kiro Crew | Verified on Kiro Crew 0.14.1 (macOS): installs, the Referee page renders live state, and the backend receives `PORT`. `ui.entry` is relative to the app's `ui/` folder, so it is `dist/index.mjs`, not `ui/dist/index.mjs`. The types in `ui/src/kirocrew-app-sdk.d.ts` are still a hand-written subset. |
 
 ## Kiro usage
 

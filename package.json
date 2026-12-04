@@ -1,6 +1,6 @@
 {
   "name": "necronomicon-crew",
-  "version": "0.1.0",
+  "version": "0.1.2",
   "private": true,
   "description": "Kiro Crew app: referee for parallel workers editing guarded legacy rewrites.",
   "license": "MIT",
