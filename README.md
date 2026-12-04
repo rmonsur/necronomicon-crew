@@ -2,6 +2,14 @@
 
 A Kiro Crew app that referees parallel workers editing code that [necronomicon](https://github.com/rmonsur/necronomicon) guards. It shows four live numbers (bound contracts, quarantined clauses, locked-scar breaches, cross-worker collisions), the active collision with both workers' AST symbol hashes, and the latest `CONTRACT_DIFF.md` receipts. No chat window is needed to read the state, and no LLM is involved in computing it.
 
+## In a live Kiro Crew
+
+![Necronomicon Referee in Kiro Crew, refereeing the necronomicon repository](docs/referee-necronomicon.png)
+
+Running in Kiro Crew on Dec 5 2026, pointed at the [necronomicon](https://github.com/rmonsur/necronomicon) repository: 13 bound contracts, 0 quarantined, 0 locked breaches, 0 cross-worker collisions, and four transmutation receipts (ini, jsonselect, ms, optimist), each `VERIFIED_EQUIVALENT` at 2,000 trials and `VALID`.
+
+Pointed at a separate project, it shows that project's own state: 7 bound contracts and no receipts ([screenshot](docs/referee-separate-project.png)). No live collision was staged in Crew; the collision path is covered by `npm test` with real git worktrees.
+
 ## How it works
 
 ```
@@ -40,7 +48,7 @@ The installed copy expects the checkout at `~/.kiro/crew/apps/necronomicon` (a s
 | Identical edits do not collide | `npm test` |
 | Backend serves `/health` and `/state`, read-only | `npm test` |
 | UI bundle type-checks and builds | `cd ui && npm run typecheck && npm run build` |
-| Installs and renders inside a running Kiro Crew | Verified on Kiro Crew 0.14.1 (macOS): installs, the Referee page renders live state, and the backend receives `PORT`. `ui.entry` is relative to the app's `ui/` folder, so it is `dist/index.mjs`, not `ui/dist/index.mjs`. The types in `ui/src/kirocrew-app-sdk.d.ts` are still a hand-written subset. |
+| Installs and renders inside a running Kiro Crew | Verified on Kiro Crew 0.14.1 (macOS): installs, the Referee page renders live state (screenshots above), and the backend receives `PORT`. `ui.entry` is relative to the app's `ui/` folder, so it is `dist/index.mjs`, not `ui/dist/index.mjs`. The types in `ui/src/kirocrew-app-sdk.d.ts` are still a hand-written subset. |
 
 ## Kiro usage
 
